@@ -312,7 +312,7 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
 .foot-base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.4rem;color:var(--muted2);font-size:.84rem}
 
 /* toast + confirm */
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);opacity:0;visibility:hidden;background:var(--butter);color:#2A1537;font-weight:500;padding:.85rem 1.5rem;border-radius:999px;z-index:120;transition:transform .35s,opacity .35s,visibility 0s linear .35s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);opacity:0;visibility:hidden;background:var(--butter);color:#2A1537;font-weight:500;padding:.7rem 1.2rem;font-size:.9rem;line-height:1.4;border-radius:999px;z-index:120;transition:transform .35s,opacity .35s,visibility 0s linear .35s;box-shadow:var(--shadow);max-width:min(480px,92vw);text-align:center}
 .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .35s,opacity .35s,visibility 0s}
 .confirm-hero{text-align:center;padding:4rem 0 1rem}
 .confirm-hero .tick{width:78px;height:78px;border-radius:50%;border:1px solid var(--butter);color:var(--butter);display:inline-flex;align-items:center;justify-content:center;margin-bottom:1.2rem}
@@ -352,7 +352,7 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
   .announce-track [aria-hidden]{display:block}
   .news-form{flex-direction:column}
   body{padding-bottom:72px}
-  .toast{bottom:86px}
+  .toast{bottom:86px;padding:.65rem 1.05rem;font-size:.88rem;max-width:calc(100vw - 32px)}
 }
 @media (max-width:520px){
   .wrap{padding:0 16px}
@@ -412,7 +412,7 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
   .form-grid{padding:1.8rem 0 2.6rem}
   .news-form input{width:100%}
   body{padding-bottom:72px}
-  .toast{bottom:86px}
+  .toast{bottom:86px;padding:.6rem 1rem;font-size:.85rem;max-width:calc(100vw - 32px)}
 }
 
 /* mobile header: menu left, logo centre, bag right — search & wishlist hidden */
