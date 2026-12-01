@@ -9,6 +9,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
+main{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
@@ -34,7 +35,7 @@ h1,h2,h3,p{overflow-wrap:break-word}
 @keyframes announce{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.announce-track{animation:none}}
 header.site{position:sticky;top:0;z-index:60;background:rgba(23,10,31,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.hd{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.8rem;padding-bottom:.8rem}
 .logo{display:flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1;gap:2px}
 .logo .crown{width:20px;height:14px;color:var(--butter)}
 .logo .word{font-family:var(--serif);font-size:1.65rem;letter-spacing:.34em;color:var(--cream);padding-left:.34em}
@@ -59,7 +60,7 @@ nav.main button.on::after{content:"";position:absolute;left:0;right:0;bottom:0;h
 
 /* hero */
 .hero{position:relative;overflow:hidden;background:radial-gradient(1100px 520px at 78% 30%,rgba(243,227,160,.16),transparent 60%),radial-gradient(800px 500px at 12% 85%,rgba(85,48,100,.55),transparent 65%),var(--bg2)}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;padding:4.2rem 0 4.6rem}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;padding-top:4.2rem;padding-bottom:4.6rem}
 .hero h1{font-size:clamp(2.6rem,5.4vw,4.4rem);color:var(--cream)}
 .hero h1 .it{color:var(--butter);font-size:1.08em}
 .hero p.lead{color:var(--muted);font-size:1.08rem;max-width:34rem;margin:1.3rem 0 2rem}
@@ -318,9 +319,9 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
 .order-no{font-family:var(--serif);color:var(--butter);font-size:1.3rem;letter-spacing:.08em}
 
 @media (max-width:1020px){
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .fam-grid,.why-grid{grid-template-columns:repeat(2,1fr)}
-  .stage.open{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fam-grid,.why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stage.open{grid-template-columns:minmax(0,1fr)}
   .disc-wrap{min-height:360px}
   .foot-grid{grid-template-columns:1fr 1fr}
 }
@@ -329,7 +330,9 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
   nav.main.open{display:flex}
   nav.main button{text-align:left;padding:.85rem 0;border-bottom:1px solid var(--line);min-height:48px}
   .burger{display:inline-flex}
-  .hero-grid,.close-grid,.pd-grid,.form-grid,.about-hero,.news-in{grid-template-columns:1fr}
+  .hero-grid,.close-grid,.pd-grid,.form-grid,.about-hero,.news-in{grid-template-columns:minmax(0,1fr)}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .btn{flex:none;width:100%}
   .hero-img img{height:420px}
   .pd-img{position:static}
   .about-hero img{height:340px}
@@ -351,7 +354,7 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
 @media (max-width:520px){
   .wrap{padding:0 16px}
   .announce{font-size:.66rem;letter-spacing:.14em;padding:.5rem .75rem}
-  .grid{grid-template-columns:repeat(2,1fr);gap:.7rem}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
   .card{border-radius:14px}
   .card .bd{padding:.7rem .7rem .8rem;gap:.2rem}
   .card h3{font-size:.98rem;line-height:1.25}
@@ -363,7 +366,7 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
   .card .ph img{aspect-ratio:1}
   .badge{font-size:.58rem;padding:.2rem .45rem;top:8px;left:8px}
   .heart{width:34px;height:34px;top:6px;right:6px;font-size:.9rem}
-  .fam-grid{grid-template-columns:repeat(2,1fr);gap:.7rem}
+  .fam-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
   .fam-card{padding:1.1rem .9rem}
   .fam-card .n{font-size:1.5rem}
   .fam-card h3{font-size:1.05rem}
@@ -372,17 +375,17 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
   .disc-wrap{min-height:300px}
   .orbit-btn .bname{font-size:.8rem;padding:.3rem .6rem .35rem}
   .stage-panel{padding:1.4rem}
-  .hero-stats{gap:1.1rem 1.4rem}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
   .hero-stats div span{font-size:.68rem;letter-spacing:.1em}
   .foot-grid{grid-template-columns:1fr}
   .meters{grid-template-columns:1fr}
   .hero{padding-top:.4rem}
-  .hero-grid{padding:2.4rem 0 2.8rem;gap:1.6rem}
+  .hero-grid{padding-top:2.4rem;padding-bottom:2.8rem;gap:1.6rem}
   .hero h1{font-size:clamp(2rem,9vw,2.6rem)}
   .hero p.lead{font-size:.98rem;margin:1rem 0 1.4rem}
   .hero-img img{height:340px}
   .hero-img .chip{padding:.6rem .8rem}
-  .hero-cta .btn{flex:1 1 150px;padding:.85rem .8rem}
+  .hero-cta .btn{flex:none;width:100%;padding:.85rem .8rem}
   .list-row h3{font-size:1.1rem}
   .list-row p{font-size:.82rem}
   .drawer .items{padding:1rem}
