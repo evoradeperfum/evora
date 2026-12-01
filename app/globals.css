@@ -192,7 +192,7 @@ nav.main button.on::after{content:"";position:absolute;left:0;right:0;bottom:0;h
 .searchbox{flex:1;min-width:220px;position:relative}
 .searchbox input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:.8rem 1.2rem;font-family:var(--sans);font-size:.95rem;min-height:48px}
 .searchbox input::placeholder{color:var(--muted2)}
-select.sort{background:var(--card);border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:.8rem 1.1rem;font-family:var(--sans);min-height:48px}
+select.sort{-webkit-appearance:none;appearance:none;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A227' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 22px center;border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:.8rem 2.6rem .8rem 1.1rem;font-family:var(--sans);min-height:48px}
 .chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.8rem}
 .chip{border:1px solid var(--line2);background:transparent;color:var(--ink);border-radius:999px;padding:.55rem 1.15rem;font-size:.86rem;min-height:42px}
 .chip.on{background:var(--butter);color:#2A1537;border-color:var(--butter);font-weight:600}
@@ -408,7 +408,8 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
   .searchbox{min-width:0;width:100%}
   select.sort{width:100%}
   .pd-grid{padding:2rem 0 2.6rem;gap:1.6rem}
-  .pd-actions .btn{min-width:0}
+  .pd-actions{flex-direction:column;align-items:stretch}
+  .pd-actions .btn{width:100%;min-width:0;flex:none}
   .form-grid{padding:1.8rem 0 2.6rem}
   .news-form input{width:100%}
   body{padding-bottom:72px}
