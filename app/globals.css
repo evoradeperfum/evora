@@ -267,9 +267,12 @@ select.sort{background:var(--card);border:1px solid var(--line);border-radius:99
 .citem img{width:70px;height:70px;border-radius:12px;object-fit:cover;border:1px solid var(--line)}
 .citem .t{flex:1}
 .citem .t b{font-weight:500;color:var(--cream);display:block}
-.citem .t span{color:var(--muted2);font-size:.82rem;display:block}
+.citem .t>span{color:var(--muted2);font-size:.82rem;display:block}
 .citem .row2{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:nowrap;margin-top:.45rem}
 .citem .row2 .qty{flex:none}
+.citem .qty{display:inline-flex;flex-direction:row;flex-wrap:nowrap;align-items:center}
+.citem .qty button{flex:none}
+.citem .qty span{flex:none}
 .citem .row2>b{white-space:nowrap;margin-left:auto}
 .citem .qty button{width:36px;height:38px}
 .citem .qty span{min-width:26px}
