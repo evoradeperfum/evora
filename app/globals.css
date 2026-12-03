@@ -252,6 +252,10 @@ select.sort{-webkit-appearance:none;appearance:none;background:var(--card) url("
 .sum-item .t span{color:var(--muted2);font-size:.82rem}
 .free-note{color:var(--butter);font-size:.86rem;margin-top:.4rem}
 
+/* admin order status picker */
+.admin-status{background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:.6rem .8rem;font-family:var(--sans);font-size:.95rem;min-height:44px}
+.admin-status:focus{outline:2px solid rgba(243,227,160,.5);border-color:var(--butter)}
+
 /* cart drawer */
 .overlay{position:fixed;inset:0;background:rgba(10,4,16,.66);opacity:0;pointer-events:none;transition:.3s;z-index:80}
 .overlay.show{opacity:1;pointer-events:auto}
