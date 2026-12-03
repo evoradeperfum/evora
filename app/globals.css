@@ -324,6 +324,14 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
 .confirm-hero h1{font-size:clamp(2rem,4vw,3rem);color:var(--cream)}
 .confirm-hero p{color:var(--muted)}
 .order-no{font-family:var(--serif);color:var(--butter);font-size:1.3rem;letter-spacing:.08em}
+/* confirmation — order details, Evora dark theme */
+.optin-row{display:flex;align-items:center;gap:.8rem;cursor:pointer;color:var(--ink);font-size:.98rem;margin-top:1.6rem}
+.optin-row input{width:20px;height:20px;flex:none;accent-color:var(--butter);cursor:pointer}
+.confirm-details-title{font-family:var(--serif);font-size:1.5rem;color:var(--cream);margin:0 0 .4rem}
+.detail-block{padding:1rem 0;border-top:1px solid var(--line)}
+.detail-block:first-of-type{border-top:0}
+.detail-block h3{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 .45rem;font-family:var(--sans);font-weight:600}
+.detail-block p{color:var(--ink);margin:0;line-height:1.65;overflow-wrap:break-word;word-wrap:break-word}
 
 @media (max-width:1020px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -360,6 +368,8 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
 }
 @media (max-width:520px){
   .wrap{padding:0 16px}
+  .confirm-hero{padding:2.2rem 0 .6rem}
+  .optin-row{font-size:.92rem}
   .announce{font-size:.66rem;letter-spacing:.14em;padding:.5rem .75rem}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
   .card{border-radius:14px}

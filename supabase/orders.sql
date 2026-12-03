@@ -10,6 +10,7 @@ create table if not exists public.orders (
   customer_name text not null,
   phone text not null,
   city text not null,
+  postcode text,
   address text not null,
   email text,
   note text,
@@ -21,6 +22,9 @@ create table if not exists public.orders (
   status text not null default 'pending',
   created_at timestamptz not null default now()
 );
+
+-- Safe to re-run on a table created before the postcode column existed.
+alter table public.orders add column if not exists postcode text;
 
 alter table public.orders enable row level security;
 

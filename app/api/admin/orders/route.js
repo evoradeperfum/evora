@@ -37,7 +37,7 @@ export async function GET(req) {
     var res = await sb
       .from("orders")
       .select(
-        "id,order_no,customer_name,phone,city,address,payment_method,items,subtotal,delivery_fee,total,status,created_at"
+        "id,order_no,customer_name,email,phone,city,postcode,address,note,payment_method,items,subtotal,delivery_fee,total,status,created_at"
       )
       .order("created_at", { ascending: false })
       .range(offset, offset + 49);
