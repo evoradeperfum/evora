@@ -252,9 +252,6 @@ select.sort{-webkit-appearance:none;appearance:none;background:var(--card) url("
 .sum-item .t span{color:var(--muted2);font-size:.82rem}
 .free-note{color:var(--butter);font-size:.86rem;margin-top:.4rem}
 
-/* admin order status picker */
-.admin-status{background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:.6rem .8rem;font-family:var(--sans);font-size:.95rem;min-height:44px}
-.admin-status:focus{outline:2px solid rgba(243,227,160,.5);border-color:var(--butter)}
 
 /* cart drawer */
 .overlay{position:fixed;inset:0;background:rgba(10,4,16,.66);opacity:0;pointer-events:none;transition:.3s;z-index:80}
@@ -451,43 +448,6 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
   .mobnav button.on{color:var(--butter)}
   .mobnav .count{top:0;right:calc(50% - 22px)}
 }
-
-/* admin panel (Step 3) — dark sidebar left, detail pane right */
-.admin-shell{display:flex;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg2);min-height:560px}
-.admin-side{width:230px;flex:0 0 230px;background:#12071A;border-right:1px solid var(--line);padding:1.2rem .9rem;display:flex;flex-direction:column;gap:.35rem}
-.admin-brand{font-family:var(--serif);letter-spacing:.3em;color:var(--cream);font-size:1.05rem;padding:.4rem .6rem 1rem}
-.admin-brand span{display:block;font-family:var(--italic);font-style:italic;font-size:.8rem;letter-spacing:.08em;color:var(--muted);margin-top:.2rem}
-.admin-side nav{display:flex;flex-direction:column;gap:.35rem}
-.admin-side nav button{display:flex;justify-content:space-between;align-items:center;gap:.5rem;width:100%;background:none;border:1px solid transparent;color:var(--ink);padding:.65rem .8rem;border-radius:10px;text-align:left;font-size:.92rem}
-.admin-side nav button:hover{background:rgba(243,227,160,.06)}
-.admin-side nav button.on{background:rgba(243,227,160,.12);color:var(--butter);border-color:var(--line)}
-.abadge{background:var(--butter);color:#2A1537;font-size:.68rem;font-weight:600;min-width:20px;height:20px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
-.abadge[hidden]{display:none}
-.admin-side-foot{margin-top:auto;display:flex;flex-direction:column;gap:.5rem;padding-top:1rem}
-.admin-side-foot .btn{width:100%}
-.admin-main{flex:1;padding:1.4rem;min-width:0}
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;margin-bottom:1.4rem}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem}
-.stat b{font-family:var(--serif);font-size:1.45rem;color:var(--butter);display:block;font-weight:400}
-.stat span{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.admin-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem .4rem;border-bottom:1px solid var(--line);cursor:pointer}
-.admin-row:hover{background:rgba(243,227,160,.05)}
-.status-pill{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.25rem .6rem;border-radius:999px;border:1px solid var(--line2);color:var(--butter);white-space:nowrap}
-.filter-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
-.filter-tabs .chip{border:1px solid var(--line2);background:transparent;color:var(--ink);border-radius:999px;padding:.45rem 1rem;font-size:.85rem}
-.filter-tabs .chip.on{background:var(--butter);color:#2A1537;border-color:var(--butter);font-weight:600}
-@media (max-width:820px){
-  .admin-shell{flex-direction:column;min-height:0}
-  .admin-side{width:100%;flex:none;border-right:0;border-bottom:1px solid var(--line);padding:.9rem .7rem}
-  .admin-brand{padding:.2rem .6rem .6rem}
-  .admin-side nav{flex-direction:row;overflow-x:auto;gap:.3rem}
-  .admin-side nav button{width:auto;white-space:nowrap;flex:0 0 auto}
-  .admin-side-foot{flex-direction:row;padding-top:.7rem}
-  .admin-side-foot .btn{flex:1}
-  .admin-main{padding:1.1rem}
-  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-
 /* cursor-follow animation — golden glow, ring & scent dust under the pointer */
 .cursor-fx{position:fixed;inset:0;z-index:200;pointer-events:none;overflow:hidden}
 .cursor-glow{position:absolute;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:radial-gradient(circle,rgba(243,227,160,.20) 0%,rgba(243,227,160,.08) 38%,transparent 68%);opacity:0;transition:opacity .35s ease;will-change:transform}

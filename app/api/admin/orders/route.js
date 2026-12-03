@@ -9,7 +9,7 @@ import { getServiceSupabase } from "../../../../lib/supabase-server";
 
 export const dynamic = "force-dynamic";
 
-var STATUSES = ["pending", "confirmed", "dispatched", "delivered", "cancelled"];
+var STATUSES = ["pending", "confirmed", "packed", "dispatched", "delivered", "cancelled"];
 
 function notConfigured() {
   return NextResponse.json(
