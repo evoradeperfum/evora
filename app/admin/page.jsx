@@ -157,7 +157,8 @@ export default function AdminPage() {
     const res = await fetch(`/api/admin/orders?offset=${offset || 0}`, { headers: adminHeaders(code) });
     const data = await res.json();
     if (data.configured === false) return { notsetup: true };
-    if (res.status === 401 || data.error) return { wrong: true };
+    if (res.status === 401) return { wrong: true };
+    if (data.error) return { loadError: true };
     return { orders: Array.isArray(data.orders) ? data.orders : [] };
   };
 
@@ -168,6 +169,20 @@ export default function AdminPage() {
       const d = await loadOrders(code, 0);
       if (d.notsetup) { setState('notsetup'); return; }
       if (d.wrong) { setState('wrong'); return; }
+      if (d.loadError) {
+        // Passcode is correct (not a 401) — the data itself failed to load,
+        // usually a wrong/expired service key in Vercel. Open the panel and
+        // say so plainly instead of blaming the passcode.
+        setOrders([]);
+        setHasMoreOrders(false);
+        setAuthed(true);
+        setState('ready');
+        setError('Could not load orders — the Supabase service key in Vercel looks wrong or expired. Update SUPABASE_SERVICE_ROLE_KEY with the current secret key, redeploy, and sign in again.');
+        loadAccounts(code);
+        loadProducts(code);
+        loadMessages(code);
+        return;
+      }
       setOrders(d.orders);
       setHasMoreOrders(d.orders.length === 50);
       if (d.orders.length) setSelectedOrderId(d.orders[0].id);
@@ -520,6 +535,7 @@ export default function AdminPage() {
 
       {/* Right content */}
       <main className="admin-main" style={{ flex: 1, minWidth: 0, padding: '30px 34px 70px' }}>
+        {error && <p style={{ color: '#F0A3A3', fontSize: 14, marginBottom: 16 }}>{error}</p>}
         <div className="page-head" style={{ textAlign: 'left', marginBottom: 22 }}>
           <span className="kicker">{title.t}</span>
           <h1 style={{ fontSize: 34 }}>{title.t.toUpperCase()}</h1>
