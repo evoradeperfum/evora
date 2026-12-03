@@ -1,4 +1,5 @@
 -- Evora orders table. Run this in the Supabase SQL editor (once).
+-- Re-pushed 2026-12-03 after the repo was made public, so Vercel deploys it.
 -- The anon key may only INSERT rows; it cannot read, update or delete them,
 -- so customer names and phone numbers stay private. Orders are read from
 -- the Supabase dashboard / service-role key only.
