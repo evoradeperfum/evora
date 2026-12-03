@@ -2,6 +2,10 @@
 -- The anon key may only INSERT rows; it cannot read, update or delete them,
 -- so customer names, phone numbers and messages stay private. Messages are
 -- read from the Supabase dashboard / service-role key only.
+-- NOTE: /api/contact now saves server-side with the service-role key first
+-- (anon insert is only a fallback), but this table must still exist —
+-- without it both save paths fail and the form honestly reports that
+-- the message was not saved.
 
 create table if not exists public.contact_messages (
   id uuid primary key default gen_random_uuid(),
