@@ -26,7 +26,7 @@ export async function POST(req) {
     if (!process.env.SUPABASE_SERVICE_ROLE_KEY || !process.env.ADMIN_PASSWORD) {
       return notConfigured();
     }
-    if ((req.headers.get("x-admin-passcode") || "") !== process.env.ADMIN_PASSWORD) {
+    if ((req.headers.get("x-admin-passcode") || "").trim() !== (process.env.ADMIN_PASSWORD || "").trim()) {
       return wrongPasscode();
     }
     var sb = getServiceSupabase();

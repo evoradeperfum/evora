@@ -25,7 +25,7 @@ function checkAdmin(req) {
   if (!process.env.SUPABASE_SERVICE_ROLE_KEY || !process.env.ADMIN_PASSWORD) {
     return "not-configured";
   }
-  if ((req.headers.get("x-admin-passcode") || "") !== process.env.ADMIN_PASSWORD) {
+  if ((req.headers.get("x-admin-passcode") || "").trim() !== (process.env.ADMIN_PASSWORD || "").trim()) {
     return "wrong-passcode";
   }
   return null;
