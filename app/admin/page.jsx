@@ -72,7 +72,8 @@ const ICONS = {
 };
 
 export default function AdminPage() {
-  // Passcode is held in memory only — never saved to localStorage.
+  // Passcode is saved to localStorage on a successful login, so the admin
+  // stays signed in on this device until Sign Out (or a rejected passcode).
   const [passcode, setPasscode] = useState('');
   const [authed, setAuthed] = useState(false);
   const [orders, setOrders] = useState([]);
@@ -184,13 +185,20 @@ export default function AdminPage() {
     return { orders: Array.isArray(data.orders) ? data.orders : [] };
   };
 
+  // Stay signed in: the passcode is saved on this device after a
+  // successful login, cleared on Sign Out, and cleared if the server
+  // ever rejects it. Anyone using this same browser/device can open
+  // /admin while it is saved — that is the trade-off the store asked for.
+  const savePasscode = (code) => { try { window.localStorage.setItem('evora-admin-passcode', code); } catch { /* Storage off. */ } };
+  const clearSavedPasscode = () => { try { window.localStorage.removeItem('evora-admin-passcode'); } catch { /* ignore */ } };
+
   const load = async (code) => {
     setState('loading');
     setError('');
     try {
       const d = await loadOrders(code, 0);
       if (d.notsetup) { setState('notsetup'); return; }
-      if (d.wrong) { setState('wrong'); return; }
+      if (d.wrong) { clearSavedPasscode(); setState('wrong'); return; }
       if (d.loadError) {
         // Passcode is correct (not a 401) — the data itself failed to load,
         // usually a wrong/expired service key in Vercel. Open the panel and
@@ -198,6 +206,7 @@ export default function AdminPage() {
         setOrders([]);
         setHasMoreOrders(false);
         setAuthed(true);
+        savePasscode(code);
         setState('ready');
         setError('Could not load orders — the Supabase service key in Vercel looks wrong or expired. Update SUPABASE_SERVICE_ROLE_KEY with the current secret key, redeploy, and sign in again.');
         loadAccounts(code);
@@ -211,6 +220,7 @@ export default function AdminPage() {
       setLastUpdated(new Date());
       if (d.orders.length) setSelectedOrderId(d.orders[0].id);
       setAuthed(true);
+      savePasscode(code);
       setState('ready');
       loadAccounts(code);
       loadProducts(code);
@@ -247,6 +257,17 @@ export default function AdminPage() {
 
   // Live updates: while the panel is open, re-check for new orders and
   // changes every 20 seconds (skipped while the tab is hidden).
+  // On first mount, reuse a passcode saved by an earlier successful
+  // login. If the server rejects it (401), load() clears it and the
+  // gate shows again.
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem('evora-admin-passcode');
+      if (saved) { setPasscode(saved); load(saved); }
+    } catch { /* Storage off — the gate still works. */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     if (!authed) return undefined;
     const tick = () => { if (!document.hidden) refreshAll(passcode); };
@@ -276,6 +297,7 @@ export default function AdminPage() {
   };
 
   const signOut = () => {
+    clearSavedPasscode();
     setPasscode('');
     setAuthed(false);
     setState('gate');
@@ -523,7 +545,7 @@ export default function AdminPage() {
         <div style={{ maxWidth: 460, margin: '0 auto', padding: '20px 0 70px' }}>
           <div className="panel">
             <h3>Enter Admin Passcode</h3>
-            <p style={{ color: 'var(--muted)', fontSize: 14.5 }}>This page is for the store only. Your passcode is kept in this tab only — it is never saved on this device.</p>
+            <p style={{ color: 'var(--muted)', fontSize: 14.5 }}>This page is for the store only. Once you sign in, you stay signed in on this device until you sign out.</p>
             <form onSubmit={submitPasscode} noValidate>
               <div className="field">
                 <label htmlFor="aPass">Passcode</label>
