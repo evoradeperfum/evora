@@ -277,7 +277,8 @@ select.sort{-webkit-appearance:none;appearance:none;background:var(--card) url("
 .nav-drawer{position:fixed;top:0;left:0;height:100dvh;width:min(320px,85vw);background:var(--plum);border-right:1px solid var(--line2);z-index:95;display:flex;flex-direction:column;transform:translateX(-102%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.25,1),visibility .35s;box-shadow:var(--shadow)}
 .nav-drawer.open{transform:translateX(0);visibility:visible}
 .nav-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.2rem;border-bottom:1px solid var(--line2)}
-.nav-drawer-title{font-family:var(--serif);font-size:1.25rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cream)}
+.nav-drawer-head .logo .word{font-size:1.15rem;letter-spacing:.28em;padding-left:.28em}
+.nav-drawer-head .logo .tag{font-size:.58rem}
 .nav-drawer-links{display:flex;flex-direction:column;padding:.6rem 1.2rem 1.4rem;overflow-y:auto}
 .nav-drawer-links button{background:none;border:0;color:var(--ink);font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;font-weight:400;text-align:left;padding:.95rem 0;border-bottom:1px solid var(--line);min-height:48px}
 .nav-drawer-links button:last-child{border-bottom:0}
@@ -362,7 +363,7 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
 @media (max-width:1150px){
   nav.main{display:none}
   .burger{display:inline-flex}
-  .hd{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:.5rem;position:relative;padding-top:1.2rem;padding-bottom:1.2rem}
+  .hd{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:.5rem;position:relative;padding-top:1.6rem;padding-bottom:1.6rem}
   .hd .burger{grid-column:1;grid-row:1;justify-self:start}
   .hd #bagBtn{display:none}
   .hd .logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
