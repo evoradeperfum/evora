@@ -456,9 +456,9 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
   #view-home .fam-sec{order:1}
   #view-home .close-sec{order:2}
   #view-home .why-sec{order:3}
-  #bestGrid .cbtns{display:none}
-  #bestGrid .bag-ico{display:flex;top:8px;right:8px}
-  #bestGrid .heart{top:58px;right:8px}
+  .card .cbtns{display:none}
+  .card .bag-ico{display:flex;top:8px;right:8px}
+  .card .heart{top:58px;right:8px}
   #bestAllBtn{display:none}
   .best-all-mob{display:flex;justify-content:center;margin-top:1.4rem}
   /* --- mobile-only shop filters: dropdowns replace search + chips --- */
@@ -477,11 +477,11 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
   .fam-card.fam-floral{background-image:linear-gradient(185deg,rgba(23,10,31,.08) 25%,rgba(23,10,31,.92)),url(/images/crystal.webp);background-size:cover;background-position:center}
 }
 
-/* ≤520px: keep the best-card icons stacked with the small (34px) sizes — this
+/* ≤520px: keep the card icons stacked with the small (34px) sizes — this
    block must stay AFTER the 820px block above so it wins the cascade */
 @media (max-width:520px){
-  #bestGrid .bag-ico{top:6px;right:6px}
-  #bestGrid .heart{top:46px;right:6px}
+  .card .bag-ico{top:6px;right:6px}
+  .card .heart{top:46px;right:6px}
 }
 
 /* sticky mobile bottom nav — hidden on desktop */
