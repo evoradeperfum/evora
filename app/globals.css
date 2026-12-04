@@ -398,7 +398,7 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
   .toast{bottom:86px;padding:.65rem 1.05rem;font-size:.88rem;max-width:calc(100vw - 32px)}
 }
 @media (max-width:520px){
-  .wrap{padding:0 16px}
+  .wrap{padding-inline:16px}
   .confirm-hero{padding:2.2rem 0 .6rem}
   .optin-row{font-size:.92rem}
   .announce{font-size:.66rem;letter-spacing:.14em;padding:.5rem .75rem}
