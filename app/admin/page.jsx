@@ -479,7 +479,7 @@ export default function AdminPage() {
           .admin-side { width: 100% !important; height: auto !important; position: static !important; padding: 16px 16px 12px !important; }
           .admin-nav { flex-direction: row !important; overflow-x: auto; padding: 0 !important; gap: 6px !important; }
           .admin-nav button { white-space: nowrap; }
-          .admin-main { padding: 20px 16px 60px !important; }
+          .admin-main { padding: 20px 16px 60px !important; margin-left: 0 !important; }
           .orders-grid { grid-template-columns: 1fr !important; }
           .order-detail { position: static !important; }
           .admin-stats { grid-template-columns: repeat(2, 1fr) !important; }
@@ -495,7 +495,7 @@ export default function AdminPage() {
       `}</style>
 
       {/* Left sidebar */}
-      <aside className="admin-side" style={{ width: 264, flexShrink: 0, background: '#2A1537', color: 'var(--ink)', padding: '26px 18px', display: 'flex', flexDirection: 'column', gap: 4, position: 'sticky', top: 0, height: '100vh', overflowY: 'auto' }}>
+      <aside className="admin-side" style={{ width: 264, flexShrink: 0, background: '#2A1537', color: 'var(--ink)', padding: '26px 18px', display: 'flex', flexDirection: 'column', gap: 4, position: 'fixed', left: 0, top: 0, height: '100vh', overflowY: 'auto', zIndex: 20 }}>
         <div style={{ padding: '2px 10px 18px', borderBottom: '1px solid var(--line)', marginBottom: 16 }}>
           <div style={{ fontFamily: 'var(--serif)', letterSpacing: '0.34em', fontSize: 22 }}>EVORA</div>
           <div style={{ fontFamily: 'var(--italic)', fontStyle: 'italic', fontSize: 13, color: 'var(--muted)', marginTop: 2 }}>Elegance lingers</div>
@@ -534,7 +534,7 @@ export default function AdminPage() {
       </aside>
 
       {/* Right content */}
-      <main className="admin-main" style={{ flex: 1, minWidth: 0, padding: '30px 34px 70px' }}>
+      <main className="admin-main" style={{ flex: 1, minWidth: 0, padding: '30px 34px 70px', marginLeft: 264 }}>
         {error && <p style={{ color: '#F0A3A3', fontSize: 14, marginBottom: 16 }}>{error}</p>}
         <div className="page-head" style={{ textAlign: 'left', marginBottom: 22 }}>
           <span className="kicker">{title.t}</span>
