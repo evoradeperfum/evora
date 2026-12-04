@@ -169,6 +169,8 @@ nav.main button.on::after{content:"";position:absolute;left:0;right:0;bottom:0;h
 .card .cprice s{color:var(--muted2);font-size:.86rem}
 .card .cbtns{display:flex;gap:.5rem;margin-top:.8rem}
 .card .cbtns .btn{flex:1}
+.card .buy-now{width:100%;margin-top:.8rem}
+.best-all-mob{display:none}
 @media (hover:hover) and (pointer:fine){
   .card .cbtns{opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
   .card:hover .cbtns,.card:focus-within .cbtns{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease,visibility 0s}
@@ -456,6 +458,8 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
   #bestGrid .cbtns{display:none}
   #bestGrid .bag-ico{display:flex;top:8px;right:8px}
   #bestGrid .heart{top:58px;right:8px}
+  #bestAllBtn{display:none}
+  .best-all-mob{display:flex;justify-content:center;margin-top:1.4rem}
   .fam-card{min-height:180px;display:flex;flex-direction:column;justify-content:flex-end}
   .fam-card p{color:var(--ink)}
   .fam-card.fam-fresh-aquatic{background-image:linear-gradient(185deg,rgba(23,10,31,.08) 25%,rgba(23,10,31,.92)),url(/images/coolwater.webp);background-size:cover;background-position:center}
