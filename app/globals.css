@@ -434,10 +434,10 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
 
 /* mobile header: burger + bag left, logo centre, search right — wishlist hidden */
 @media (max-width:820px){
-  .hd{display:grid;grid-template-columns:44px 44px minmax(0,1fr) 44px;align-items:center;gap:.5rem}
+  .hd{display:grid;grid-template-columns:44px 44px minmax(0,1fr) 44px;align-items:center;gap:.5rem;position:relative}
   .hd .burger{grid-column:1;grid-row:1;justify-self:start}
   .hd #bagBtn{grid-column:2;grid-row:1;justify-self:start}
-  .hd .logo{grid-column:3;grid-row:1;justify-self:center;min-width:0}
+  .hd .logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
   .hd .logo .word{font-size:1.35rem;letter-spacing:.28em;padding-left:.28em}
   .hd .logo .tag{font-size:.64rem}
   .hd-icons{display:contents}
