@@ -153,7 +153,7 @@ nav.main button[hidden],.nav-drawer-links button[hidden]{display:none}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
 .sec-head h2{font-size:clamp(1.9rem,3.4vw,2.7rem);color:var(--cream)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.25s;cursor:pointer}
 .card:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:var(--shadow)}
 .card .ph{position:relative;cursor:pointer}
 .card .ph img{width:100%;aspect-ratio:1.32;object-fit:cover}
@@ -224,6 +224,20 @@ select.sort{-webkit-appearance:none;appearance:none;background:var(--card) url("
 .assure{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:1.6rem;color:var(--muted);font-size:.86rem}
 .assure span{display:inline-flex;gap:.45rem;align-items:center}
 .assure svg{width:17px;height:17px;color:var(--butter);flex:none}
+/* product reviews (product page) */
+.rv-sec{border-top:1px solid var(--line);padding:2.6rem 0 3rem}
+.rv-avg{display:flex;align-items:center;gap:.7rem;color:var(--muted);font-size:.95rem}
+.rv-stars{color:var(--butter);letter-spacing:.14em;font-size:1.05rem;white-space:nowrap}
+.rv-item{border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.3rem;margin-bottom:.8rem;background:var(--card)}
+.rv-item-head{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.rv-item-head b{color:var(--cream);font-weight:600}
+.rv-item-head .rv-date{color:var(--muted2);font-size:.82rem;margin-left:auto}
+.rv-item p{color:var(--muted);margin:.6rem 0 0;white-space:pre-wrap}
+.rv-form{margin-top:1.6rem;padding:1.4rem 1.5rem}
+.rv-form h3{margin-bottom:1rem}
+.rv-stars-pick{display:flex;gap:.2rem}
+.rv-star-btn{background:none;border:0;font-size:1.7rem;line-height:1;padding:.1rem .25rem;cursor:pointer;color:rgba(243,227,160,.4)}
+.rv-star-btn.on{color:var(--butter)}
 .backlink{background:none;border:0;color:var(--butter);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;padding:.8rem 0;min-height:44px}
 
 /* forms / checkout */

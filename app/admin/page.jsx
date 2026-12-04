@@ -30,6 +30,7 @@ const TITLES = {
   accounts: { t: 'Accounts', s: 'Customers who signed up with email and password.' },
   products: { t: 'Products', s: 'Add, edit or remove scents — changes go live without a redeploy.' },
   messages: { t: 'Messages', s: 'Messages from the contact form — reply on WhatsApp or call.' },
+  reviews: { t: 'Reviews', s: 'What customers say about each scent — newest first.' },
 };
 
 const FAMILIES = ['Oriental', 'Woody', 'Fresh & Aquatic', 'Floral'];
@@ -67,6 +68,7 @@ const ICONS = {
   accounts: (<svg {...iconProps}><circle cx="9" cy="8" r="3.2" /><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" /><circle cx="17" cy="9" r="2.4" /><path d="M16.5 15.2c2 .3 3.5 1.8 4 4.3" /></svg>),
   products: (<svg {...iconProps}><path d="M12 2.5 21 7.5v9l-9 5-9-5v-9l9-5z" /><path d="M3 7.5l9 5 9-5" /><path d="M12 12.5v9" /></svg>),
   messages: (<svg {...iconProps}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 7.5 12 13l8.5-5.5" /></svg>),
+  reviews: (<svg {...iconProps}><path d="M12 2.5l2.6 5.6 6.1.8-4.5 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.3 8.9l6.1-.8L12 2.5z" /></svg>),
 };
 
 export default function AdminPage() {
@@ -77,6 +79,7 @@ export default function AdminPage() {
   const [accounts, setAccounts] = useState([]);
   const [products, setProducts] = useState([]);
   const [messages, setMessages] = useState([]);
+  const [reviews, setReviews] = useState([]);
   const [state, setState] = useState('gate'); // gate | loading | ready | notsetup | wrong
   const [error, setError] = useState('');
   const [lastUpdated, setLastUpdated] = useState(null); // last successful live refresh
@@ -152,6 +155,16 @@ export default function AdminPage() {
     }
   };
 
+  const loadReviews = async (code) => {
+    try {
+      const res = await fetch('/api/admin/reviews', { headers: adminHeaders(code) });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && Array.isArray(data.reviews)) setReviews(data.reviews);
+    } catch {
+      // Reviews stay empty.
+    }
+  };
+
   const loadAccounts = async (code) => {
     try {
       const res = await fetch('/api/admin/accounts', { headers: adminHeaders(code) });
@@ -190,6 +203,7 @@ export default function AdminPage() {
         loadAccounts(code);
         loadProducts(code);
         loadMessages(code);
+        loadReviews(code);
         return;
       }
       setOrders(d.orders);
@@ -201,6 +215,7 @@ export default function AdminPage() {
       loadAccounts(code);
       loadProducts(code);
       loadMessages(code);
+      loadReviews(code);
     } catch {
       setState('gate');
       setError('Could not reach the server — please try again.');
@@ -227,6 +242,7 @@ export default function AdminPage() {
     loadAccounts(code);
     loadProducts(code, true);
     loadMessages(code);
+    loadReviews(code);
   };
 
   // Live updates: while the panel is open, re-check for new orders and
@@ -267,6 +283,7 @@ export default function AdminPage() {
     setAccounts([]);
     setProducts([]);
     setMessages([]);
+    setReviews([]);
     setSelectedOrderId(null);
     setTab('overview');
     setStatusFilter('all');
@@ -410,6 +427,22 @@ export default function AdminPage() {
     }
   };
 
+  const deleteReview = async (id) => {
+    if (!window.confirm('Delete this review?')) return;
+    try {
+      const res = await fetch('/api/admin/reviews', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json', ...adminHeaders(passcode.trim()) },
+        body: JSON.stringify({ id }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.error) return;
+      setReviews((list) => list.filter((r) => r.id !== id));
+    } catch {
+      // Review stays; the owner can retry.
+    }
+  };
+
   const editProduct = (p) => {
     setForm({
       id: p.id || '', name: p.name || '', insp: p.insp || '', fam: p.fam || 'Oriental',
@@ -476,6 +509,7 @@ export default function AdminPage() {
     { key: 'orders', label: 'Orders', badge: pendingOrders || null },
     { key: 'accounts', label: 'Accounts', badge: accounts.length || null },
     { key: 'products', label: 'Products', badge: products.length || null },
+    { key: 'reviews', label: 'Reviews', badge: reviews.length || null },
     { key: 'messages', label: 'Messages', badge: unreadMessages || null },
   ];
 
@@ -819,6 +853,44 @@ export default function AdminPage() {
                   </div>
                 </div>
               ))
+            )}
+          </>
+        )}
+
+        {tab === 'reviews' && (
+          <>
+            <p style={{ color: 'var(--muted)', fontSize: 14.5, marginBottom: 18 }}>
+              {reviews.length} review{reviews.length === 1 ? '' : 's'} — newest first.
+            </p>
+            {reviews.length === 0 ? (
+              <div className="empty" style={{ padding: '40px 20px' }}>
+                <p className="big">No reviews yet.</p>
+                <p>Customer reviews from the product pages will appear here.</p>
+              </div>
+            ) : (
+              reviews.map((r) => {
+                const pname = r.product_name || (productById[r.product_id] ? productById[r.product_id].name : r.product_id);
+                const stars = Math.max(0, Math.min(5, Number(r.rating) || 0));
+                return (
+                  <div className="panel" key={r.id} style={{ marginBottom: 12, padding: '16px 20px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'flex-start' }}>
+                      <div>
+                        <h3 style={{ marginBottom: 4, fontSize: 19 }}>{pname}</h3>
+                        <p style={{ color: 'var(--muted)', fontSize: 13.5, margin: 0 }}>
+                          {r.customer_name}{r.email ? ` • ${r.email}` : ''}{r.created_at ? ` • ${fmtDateTime(r.created_at)}` : ''}
+                        </p>
+                      </div>
+                      <span style={{ color: 'var(--butter)', fontSize: 15, letterSpacing: '0.1em', whiteSpace: 'nowrap' }}>
+                        {'★'.repeat(stars)}{'☆'.repeat(5 - stars)}
+                      </span>
+                    </div>
+                    <p style={{ fontSize: 14.5, margin: '12px 0 0', whiteSpace: 'pre-wrap' }}>{r.review}</p>
+                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14 }}>
+                      <button type="button" className="btn small ghost" onClick={() => deleteReview(r.id)}>Delete Review</button>
+                    </div>
+                  </div>
+                );
+              })
             )}
           </>
         )}
