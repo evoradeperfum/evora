@@ -142,16 +142,6 @@ nav.main button[hidden],.nav-drawer-links button[hidden]{display:none}
 .panel-actions .btn{flex:1;min-width:0}
 .mini-link{background:none;border:0;color:var(--butter);text-decoration:underline;text-underline-offset:4px;font-size:.86rem;padding:.6rem .2rem;text-align:left}
 
-/* most selling slider — desktop only, replaces the index */
-.sell-sec{padding:2.4rem 0 4.4rem}
-.sell-sub{color:var(--muted);font-size:.95rem;margin-top:.5rem;max-width:36rem}
-.sell-nav{display:flex;gap:.6rem;align-self:flex-end}
-.sell-arrow{width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--cream);font-size:1.25rem;line-height:1;cursor:pointer;transition:.2s}
-.sell-arrow:hover:not(:disabled){background:var(--butter);color:#2A1537;border-color:var(--butter)}
-.sell-arrow:disabled{opacity:.35;cursor:default}
-.sell-track{display:flex;gap:1.4rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:.4rem}
-.sell-track::-webkit-scrollbar{display:none}
-.sell-track .card{flex:0 0 255px;scroll-snap-align:start}
 .close-sec{padding:4.4rem 0;background:var(--plum-deep);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .close-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:start}
 .close-grid h2{font-size:clamp(2.1rem,4vw,3.2rem);color:var(--cream)}
@@ -467,7 +457,6 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
   .hero-stats{display:none}
   .hero-img{display:none}
   .hero-cta .btn.ghost{display:none}
-  .sell-sec{display:none}
   #view-home.active{display:flex;flex-direction:column}
   #view-home .fam-sec{order:1}
   #view-home .close-sec{order:2}
