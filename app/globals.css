@@ -35,12 +35,14 @@ h1,h2,h3,p{overflow-wrap:break-word}
 @keyframes announce{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.announce-track{animation:none}}
 header.site{position:sticky;top:0;z-index:60;background:rgba(23,10,31,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.hd{display:flex;align-items:center;gap:1.5rem;padding-top:.8rem;padding-bottom:.8rem}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1.5rem;padding-top:.8rem;padding-bottom:.8rem}
+.hd .logo{justify-self:start}
+.hd-icons{justify-self:end}
 .logo{display:flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1;gap:2px}
 .logo .crown{width:20px;height:14px;color:var(--butter)}
 .logo .word{font-family:var(--serif);font-size:1.65rem;letter-spacing:.34em;color:var(--cream);padding-left:.34em}
 .logo .tag{font-family:var(--italic);font-style:italic;font-size:.72rem;color:var(--muted);letter-spacing:.06em}
-nav.main{margin-left:auto;display:flex;gap:1.1rem}
+nav.main{margin-left:0;justify-self:center;display:flex;gap:1.1rem}
 nav.main button{background:none;border:0;color:var(--ink);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:400;padding:.6rem .15rem;position:relative;white-space:nowrap}
 nav.main button.on{color:var(--butter)}
 nav.main button.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--butter)}
@@ -51,7 +53,10 @@ nav.main button[hidden],.nav-drawer-links button[hidden]{display:none}
 .iconbtn svg{width:21px;height:21px}
 /* Header profile icon: person when signed out, first-letter avatar when
    signed in (Dast-e-Hunar pattern, Evora colours: butter circle, plum letter). */
-#acctBtn .acct-avatar{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--butter);color:var(--plum);align-items:center;justify-content:center;font-size:15px;font-weight:700;line-height:1}
+#acctBtn .acct-avatar{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--butter);color:var(--plum);align-items:center;justify-content:center;font-size:15px;font-weight:700;line-height:1;flex-shrink:0}
+/* The display:inline-flex above beats the UA [hidden]{display:none} rule,
+   so without this the empty avatar renders beside the person icon. */
+#acctBtn .acct-avatar[hidden]{display:none!important}
 /* Login/signup pages: centred column — headings + intro centred, the form
    card centred with its fields left-aligned inside. */
 #view-signup .wrap,#view-login .wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
