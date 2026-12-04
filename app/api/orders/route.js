@@ -1,10 +1,15 @@
 /* Orders — POST saves a new checkout order (server-side, service-role
    key, so it does not depend on the browser anon key); GET is Track
    Order — look up ONE order by order number, and only show it when
-   the phone number matches (last 10 digits). Never 500s: every failure
-   mode answers with HTTP 200 JSON. */
+   the phone number matches (last 10 digits). The order number is
+   assigned by the database (orders_sequence.sql: EV-YYYY-NNNN, in
+   order) — the client never sends one. POST returns the assigned
+   order_no so the confirmation shows the real number, and broadcasts
+   a {type:"new_order"} signal on "evora-admin" so the admin panel
+   updates instantly (best-effort; the 20s poll is the fallback).
+   Never 500s: every failure mode answers with HTTP 200 JSON. */
 import { NextResponse } from "next/server";
-import { getServiceSupabase, phonesMatch } from "../../../lib/supabase-server";
+import { getServiceSupabase, phonesMatch, broadcastRealtime } from "../../../lib/supabase-server";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +21,6 @@ export async function POST(req) {
       return null;
     });
     if (!body) return NextResponse.json({ saved: false }, { status: 200 });
-    var orderNo = String(body.order_no || "").trim().toUpperCase();
     var name = String(body.customer_name || "").trim();
     var phone = String(body.phone || "").trim();
     var city = String(body.city || "").trim();
@@ -26,7 +30,6 @@ export async function POST(req) {
     var subtotal = Number(body.subtotal);
     var deliveryFee = Number(body.delivery_fee);
     var total = Number(body.total);
-    if (!/^EV-[A-Z0-9]{6}$/.test(orderNo)) return NextResponse.json({ saved: false }, { status: 200 });
     if (name.length < 3) return NextResponse.json({ saved: false }, { status: 200 });
     if (phone.replace(/\D/g, "").length < 10) return NextResponse.json({ saved: false }, { status: 200 });
     if (city.length < 2 || address.length < 8) return NextResponse.json({ saved: false }, { status: 200 });
@@ -34,8 +37,9 @@ export async function POST(req) {
     if (!items.length || !isFinite(subtotal) || !isFinite(deliveryFee) || !isFinite(total)) {
       return NextResponse.json({ saved: false }, { status: 200 });
     }
-    var res = await sb.from("orders").insert({
-      order_no: orderNo,
+    /* order_no is omitted on purpose — the database default assigns the
+       next sequential number (EV-YYYY-NNNN). */
+    var row = {
       customer_name: name,
       phone: phone,
       city: city,
@@ -49,9 +53,27 @@ export async function POST(req) {
       delivery_fee: deliveryFee,
       total: total,
       status: "pending",
-    });
-    if (res.error) return NextResponse.json({ saved: false }, { status: 200 });
-    return NextResponse.json({ saved: true }, { status: 200 });
+    };
+    var res = await sb.from("orders").insert(row).select("order_no").single();
+    if (res.error || !res.data || !res.data.order_no) {
+      /* Fallback: the sequence/default may not be set up yet
+         (orders_sequence.sql not run). Retry once with a generated number
+         so the order still saves instead of being lost. */
+      var fallbackNo = "EV-" + Date.now().toString(36).toUpperCase().slice(-6);
+      var res2 = await sb
+        .from("orders")
+        .insert({ ...row, order_no: fallbackNo })
+        .select("order_no")
+        .single();
+      if (res2.error || !res2.data || !res2.data.order_no) {
+        return NextResponse.json({ saved: false }, { status: 200 });
+      }
+      res = res2;
+    }
+    var orderNo = String(res.data.order_no);
+    /* Tell the admin panel instantly (best-effort, never blocks). */
+    await broadcastRealtime("evora-admin", "admin", { type: "new_order", order_no: orderNo });
+    return NextResponse.json({ saved: true, order_no: orderNo }, { status: 200 });
   } catch (e) {
     return NextResponse.json({ saved: false }, { status: 200 });
   }

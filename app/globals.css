@@ -238,6 +238,10 @@ select.sort{-webkit-appearance:none;appearance:none;background:var(--card) url("
 .rv-stars-pick{display:flex;gap:.2rem}
 .rv-star-btn{background:none;border:0;font-size:1.7rem;line-height:1;padding:.1rem .25rem;cursor:pointer;color:rgba(243,227,160,.4)}
 .rv-star-btn.on{color:var(--butter)}
+.rv-imgs{display:flex;gap:.5rem;margin-top:.7rem;flex-wrap:wrap}
+.rv-imgs img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.rv-photos-prev{display:flex;gap:.5rem;margin-top:.6rem;flex-wrap:wrap}
+.rv-photos-prev img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .backlink{background:none;border:0;color:var(--butter);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;padding:.8rem 0;min-height:44px}
 
 /* forms / checkout */

@@ -39,7 +39,7 @@ export async function GET(req) {
     if (!sb) return notConfigured();
     var res = await sb
       .from("reviews")
-      .select("id,product_id,customer_name,email,rating,review,created_at")
+      .select("id,product_id,customer_name,email,rating,review,images,created_at")
       .order("created_at", { ascending: false })
       .range(0, 199);
     if (res.error) return NextResponse.json({ error: "Could not load reviews." }, { status: 200 });

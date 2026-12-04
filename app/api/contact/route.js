@@ -9,7 +9,7 @@
    and the site keeps its copy-message behaviour instead. */
 import { NextResponse } from "next/server";
 import { supabase } from "../../../lib/supabase";
-import { getServiceSupabase } from "../../../lib/supabase-server";
+import { getServiceSupabase, broadcastRealtime } from "../../../lib/supabase-server";
 
 export const dynamic = "force-dynamic";
 
@@ -29,7 +29,11 @@ export async function POST(req) {
       var res = await sb
         .from("contact_messages")
         .insert({ name: name, phone: phone, message: message, status: "new" });
-      if (!res.error) return NextResponse.json({ saved: true }, { status: 200 });
+      if (!res.error) {
+        /* Tell the admin panel instantly (best-effort, never blocks). */
+        await broadcastRealtime("evora-admin", "admin", { type: "new_message" });
+        return NextResponse.json({ saved: true }, { status: 200 });
+      }
     }
 
     /* 2) Fallback: browser anon key (RLS allows INSERT only). */
@@ -37,7 +41,10 @@ export async function POST(req) {
       var res2 = await supabase
         .from("contact_messages")
         .insert({ name: name, phone: phone, message: message, status: "new" });
-      if (!res2.error) return NextResponse.json({ saved: true }, { status: 200 });
+      if (!res2.error) {
+        await broadcastRealtime("evora-admin", "admin", { type: "new_message" });
+        return NextResponse.json({ saved: true }, { status: 200 });
+      }
     }
 
     return NextResponse.json({ saved: false }, { status: 200 });

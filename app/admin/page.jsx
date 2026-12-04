@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { STATUS_LABEL, downloadOrderPdf, downloadOrdersPdf } from '../../lib/orderPdf';
+import { supabase } from '../../lib/supabase';
 
 // Evora order flow: Pending → Confirmed → Packed → Dispatched → Delivered
 // (Cancelled any time). The 'packed' status was added to the orders API
@@ -273,6 +274,21 @@ export default function AdminPage() {
     const tick = () => { if (!document.hidden) refreshAll(passcode); };
     const id = setInterval(tick, 20000);
     return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authed, passcode]);
+
+  // Instant updates (Realtime Broadcast): the server broadcasts a short
+  // signal on "evora-admin" whenever a customer places an order, signs
+  // up, writes a review, or sends a message. Refresh the lists at once.
+  // The 20s poll above stays as the fallback if Realtime drops.
+  useEffect(() => {
+    if (!authed || !supabase) return undefined;
+    let ch = null;
+    try {
+      ch = supabase.channel('evora-admin');
+      ch.on('broadcast', { event: 'admin' }, () => { refreshAll(passcode); }).subscribe();
+    } catch { ch = null; }
+    return () => { try { if (ch) ch.unsubscribe(); } catch { /* ignore */ } };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authed, passcode]);
 
@@ -907,6 +923,13 @@ export default function AdminPage() {
                       </span>
                     </div>
                     <p style={{ fontSize: 14.5, margin: '12px 0 0', whiteSpace: 'pre-wrap' }}>{r.review}</p>
+                    {Array.isArray(r.images) && r.images.length > 0 && (
+                      <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
+                        {r.images.slice(0, 3).map((u, i) => (
+                          <img key={i} src={u} alt="Review photo" loading="lazy" style={{ width: 72, height: 72, objectFit: 'cover', borderRadius: 8, border: '1px solid var(--line)' }} />
+                        ))}
+                      </div>
+                    )}
                     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14 }}>
                       <button type="button" className="btn small ghost" onClick={() => deleteReview(r.id)}>Delete Review</button>
                     </div>

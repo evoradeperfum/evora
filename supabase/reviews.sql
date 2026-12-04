@@ -14,8 +14,12 @@ create table if not exists public.reviews (
   email text,
   rating int not null check (rating >= 1 and rating <= 5),
   review text not null,
+  images text[] not null default '{}',
   created_at timestamptz not null default now()
 );
+
+-- Safety: if the table was already created without the images column.
+alter table public.reviews add column if not exists images text[] not null default '{}';
 
 alter table public.reviews enable row level security;
 
