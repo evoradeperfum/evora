@@ -49,6 +49,13 @@ nav.main button[hidden],.nav-drawer-links button[hidden]{display:none}
 .iconbtn{position:relative;background:none;border:0;color:var(--ink);width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
 .iconbtn:hover{background:rgba(243,227,160,.1);color:var(--butter)}
 .iconbtn svg{width:21px;height:21px}
+/* Header profile icon: person when signed out, first-letter avatar when
+   signed in (Dast-e-Hunar pattern, Evora colours: butter circle, plum letter). */
+#acctBtn .acct-avatar{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--butter);color:var(--plum);align-items:center;justify-content:center;font-size:15px;font-weight:700;line-height:1}
+/* Login/signup pages: centred column — headings + intro centred, the form
+   card centred with its fields left-aligned inside. */
+#view-signup .wrap,#view-login .wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
+#view-signup .wrap .panel,#view-login .wrap .panel{width:100%;max-width:36rem;text-align:left}
 .count{position:absolute;top:2px;right:0;background:var(--butter);color:#2A1537;font-size:.64rem;font-weight:600;min-width:18px;height:18px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .count[hidden]{display:none}
 .burger{display:none}
@@ -366,6 +373,7 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
   .hd{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:.5rem;position:relative;padding-top:1.6rem;padding-bottom:1.6rem}
   .hd .burger{grid-column:1;grid-row:1;justify-self:start}
   .hd #bagBtn{display:none}
+  .hd #acctBtn{display:none}
   .hd .logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
   .hd .logo .word{font-size:1.35rem;letter-spacing:.28em;padding-left:.28em}
   .hd .logo .tag{font-size:.64rem}
