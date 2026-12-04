@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { STATUS_LABEL, downloadOrderPdf, downloadOrdersPdf } from '../../lib/orderPdf';
 
@@ -79,6 +79,7 @@ export default function AdminPage() {
   const [messages, setMessages] = useState([]);
   const [state, setState] = useState('gate'); // gate | loading | ready | notsetup | wrong
   const [error, setError] = useState('');
+  const [lastUpdated, setLastUpdated] = useState(null); // last successful live refresh
   const [updating, setUpdating] = useState(null);
   const [tab, setTab] = useState('overview');
   const [search, setSearch] = useState('');
@@ -109,27 +110,35 @@ export default function AdminPage() {
 
   const adminHeaders = (code) => ({ 'x-admin-passcode': code });
 
-  const loadProducts = async (code) => {
-    setProductsState('loading');
-    setProductsNote('');
+  /* silent: poll refetch — refresh the list without touching the
+     products tab state, so a poll never flashes a spinner or an
+     error note over the product form. */
+  const loadProducts = async (code, silent) => {
+    if (!silent){ setProductsState('loading'); setProductsNote(''); }
     try {
       const res = await fetch('/api/admin/products', { headers: adminHeaders(code) });
       const data = await res.json().catch(() => ({}));
       if (data.configured === false) {
-        setProductsState('unavailable');
-        setProductsNote('Product management is not set up yet — the service key still needs to be set in Vercel first.');
+        if (!silent){
+          setProductsState('unavailable');
+          setProductsNote('Product management is not set up yet — the service key still needs to be set in Vercel first.');
+        }
         return;
       }
       if (!res.ok || data.error) {
-        setProductsState('unavailable');
-        setProductsNote('Could not load products — please try again.');
+        if (!silent){
+          setProductsState('unavailable');
+          setProductsNote('Could not load products — please try again.');
+        }
         return;
       }
       setProducts(Array.isArray(data.products) ? data.products : []);
-      setProductsState('ready');
+      if (!silent) setProductsState('ready');
     } catch {
-      setProductsState('unavailable');
-      setProductsNote('Could not reach the products API — please try again.');
+      if (!silent){
+        setProductsState('unavailable');
+        setProductsNote('Could not reach the products API — please try again.');
+      }
     }
   };
 
@@ -185,6 +194,7 @@ export default function AdminPage() {
       }
       setOrders(d.orders);
       setHasMoreOrders(d.orders.length === 50);
+      setLastUpdated(new Date());
       if (d.orders.length) setSelectedOrderId(d.orders[0].id);
       setAuthed(true);
       setState('ready');
@@ -196,6 +206,38 @@ export default function AdminPage() {
       setError('Could not reach the server — please try again.');
     }
   };
+
+  // Silent refresh (Dast-e-Hunar pattern): re-fetch the first page of
+  // orders plus accounts, products and messages. Never touches the
+  // passcode gate, the selected order, the status filter, the current
+  // tab or the product form — a failed poll just keeps the last good
+  // data and the next poll retries.
+  const refreshAll = async (code) => {
+    try {
+      const d = await loadOrders(code, 0);
+      if (d.orders){
+        setOrders(d.orders);
+        setHasMoreOrders(d.orders.length === 50);
+        setLastUpdated(new Date());
+      }
+      // 401 / not-setup / load error: stay on the panel, say nothing.
+    } catch {
+      // Keep the last good orders; the next poll retries.
+    }
+    loadAccounts(code);
+    loadProducts(code, true);
+    loadMessages(code);
+  };
+
+  // Live updates: while the panel is open, re-check for new orders and
+  // changes every 20 seconds (skipped while the tab is hidden).
+  useEffect(() => {
+    if (!authed) return undefined;
+    const tick = () => { if (!document.hidden) refreshAll(passcode); };
+    const id = setInterval(tick, 20000);
+    return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authed, passcode]);
 
   const loadMoreOrders = async () => {
     setLoadingMore(true);
@@ -541,6 +583,9 @@ export default function AdminPage() {
           <h1 style={{ fontSize: 34 }}>{title.t.toUpperCase()}</h1>
           <p style={{ color: 'var(--muted)', fontSize: 14.5, margin: '6px 0 0' }}>{title.s}</p>
         </div>
+        <p style={{ color: 'var(--muted)', fontSize: 13, margin: '0 0 14px', display: 'flex', alignItems: 'center', gap: 6 }}>
+          <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: '#2E7D32' }} /> Live — new orders and status changes appear here automatically{lastUpdated ? ` • Last updated ${lastUpdated.toLocaleTimeString('en-PK', { hour: 'numeric', minute: '2-digit', second: '2-digit' })}` : ''}
+        </p>
 
         {tab === 'overview' && (
           <>
