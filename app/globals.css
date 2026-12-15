@@ -346,8 +346,11 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
 .foot-base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.4rem;color:var(--muted2);font-size:.84rem}
 
 /* toast + confirm */
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);opacity:0;visibility:hidden;background:var(--butter);color:#2A1537;font-weight:500;padding:.7rem 1.2rem;font-size:.9rem;line-height:1.4;border-radius:999px;z-index:120;transition:transform .35s,opacity .35s,visibility 0s linear .35s;box-shadow:var(--shadow);max-width:min(480px,92vw);text-align:center}
-.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .35s,opacity .35s,visibility 0s}
+/* Toast is a passive notification, not a button: dark plum panel,
+   cream text, rounded-rect corners (the old butter pill read as a
+   CTA). Transform/opacity only — no blur, cheap on Android. */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);opacity:0;visibility:hidden;background:var(--plum);color:var(--cream);font-weight:500;padding:.85rem 1.3rem;font-size:.92rem;line-height:1.45;border:1px solid var(--line2);border-radius:14px;z-index:120;pointer-events:none;transition:transform .3s ease,opacity .3s ease,visibility 0s linear .3s;box-shadow:0 18px 44px rgba(0,0,0,.55);max-width:min(480px,92vw);text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .3s ease,opacity .3s ease,visibility 0s}
 .confirm-hero{text-align:center;padding:4rem 0 1rem}
 .confirm-hero .tick{width:78px;height:78px;border-radius:50%;border:1px solid var(--butter);color:var(--butter);display:inline-flex;align-items:center;justify-content:center;margin-bottom:1.2rem}
 .confirm-hero .tick svg{width:34px;height:34px}
@@ -403,7 +406,7 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
   .announce-track [aria-hidden]{display:block}
   .news-form{flex-direction:column}
   body{padding-bottom:72px}
-  .toast{bottom:86px;padding:.65rem 1.05rem;font-size:.88rem;max-width:calc(100vw - 32px)}
+  .toast{bottom:calc(86px + env(safe-area-inset-bottom,0px));padding:.75rem 1.15rem;font-size:.9rem;max-width:calc(100vw - 32px)}
 }
 @media (max-width:520px){
   .wrap{padding-inline:16px}
@@ -465,7 +468,7 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
   .form-grid{padding:1.8rem 0 2.6rem}
   .news-form input{width:100%}
   body{padding-bottom:72px}
-  .toast{bottom:86px;padding:.6rem 1rem;font-size:.85rem;max-width:calc(100vw - 32px)}
+  .toast{bottom:calc(86px + env(safe-area-inset-bottom,0px));padding:.7rem 1.05rem;font-size:.88rem;max-width:calc(100vw - 32px)}
 }
 
 /* mobile header: burger left, logo centre, search right — bag & wishlist hidden */
@@ -548,9 +551,23 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
 .search-pop-item-p{font-size:.85rem;color:var(--butter);font-weight:600}
 .search-pop-empty{color:var(--muted);text-align:center;padding:1.6rem .5rem;font-size:.95rem}
 
-/* Tester-set builder (product page): quantity pills, selected
-   fragrances above the search bar, selectable search results. */
-.tester-qty-row{flex-wrap:wrap}
+/* Tester-set builder (product page): quantity dropdown + Add to Bag
+   row, selected fragrances above the search bar, selectable results.
+   The dropdown reuses the shop select.sort look (pill, card bg, gold
+   chevron); the rules below only lay out the two-column row. */
+.tester-qty-add{display:flex;gap:.7rem;margin-top:.6rem;align-items:stretch}
+.tester-qty-add .tester-qty-sel{flex:0 1 44%;min-width:132px;max-width:240px;width:auto;padding:.8rem 2.3rem .8rem 1rem;background-position:right 16px center;font-size:1rem}
+.tester-qty-sel:focus{outline:2px solid rgba(243,227,160,.5);border-color:var(--butter)}
+.tester-qty-add .btn{flex:1 1 auto;min-width:0;padding:.85rem 1rem;white-space:nowrap}
+/* "Add to Bag — Rs. X" only where the row is wide enough for the full
+   label; on phones the total already shows in the price row below. */
+.tester-add-total{display:none}
+@media (min-width:1100px){.tester-add-total{display:inline}}
+@media (max-width:380px){
+  .tester-qty-add{gap:.55rem}
+  .tester-qty-add .tester-qty-sel{padding-left:.85rem;padding-right:2.1rem;background-position:right 13px center}
+  .tester-qty-add .btn{letter-spacing:.08em;padding:.85rem .7rem}
+}
 .tester-progress{color:var(--muted);font-size:.95rem;margin:.8rem 0 0}
 .tester-selected{margin-top:1rem;border:1px solid var(--line2);border-radius:14px;padding:.8rem;background:rgba(243,227,160,.05)}
 .tester-selected-head{margin:0 0 .6rem;color:var(--butter);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
