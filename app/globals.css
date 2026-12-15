@@ -573,3 +573,32 @@ footer.site{padding:3.6rem 0 2rem;background:#12071A}
 .tester-empty{color:var(--muted);text-align:center;padding:1.1rem .8rem;margin:0;background:var(--card)}
 .tester-total{margin-top:1.2rem}
 .pd-actions .btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* Android/touch scroll smoothness: backdrop blur over moving content is
+   the main compositor cost here (sticky header, fixed bottom nav, and
+   two blurred icon buttons on every product card). On touch devices and
+   the mobile layout, keep the same colours/layout but use slightly more
+   opaque flat backgrounds instead of re-blurring every scroll frame.
+   Desktop (fine pointer, wider than the mobile breakpoint) is untouched. */
+.motion-paused{animation-play-state:paused!important}
+@media (hover:none),(max-width:820px){
+  header.site{background:rgba(23,10,31,.94);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .mobnav{background:rgba(23,10,31,.98);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .heart,.bag-ico{background:rgba(23,10,31,.86);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .hero-img .chip{background:rgba(37,18,51,.96);backdrop-filter:none;-webkit-backdrop-filter:none}
+  /* The radial gradient already fades out; filtering this large layer
+     only adds an expensive blur pass while the stage scrolls. */
+  .glow{filter:none}
+  /* Touch has no true hover: prevent sticky hover lift/shadow repaints
+     while scrolling grids, and keep transitions to cheap properties. */
+  .card,.fam-card{transition:border-color .25s}
+  .card:hover,.fam-card:hover{transform:none;box-shadow:none}
+  .btn{transition:background-color .25s,border-color .25s,color .25s}
+  .btn:hover{transform:none}
+  /* Smaller shadow blur radii on the large home/product surfaces reduce
+     repaint cost without changing layout or colours. */
+  .disc{box-shadow:inset 0 0 0 1px rgba(243,227,160,.25),inset 0 -18px 36px rgba(0,0,0,.5),0 16px 34px rgba(0,0,0,.45)}
+  .orbit-btn .bimg{box-shadow:0 10px 20px rgba(0,0,0,.5)}
+  .orbit-btn.on .bimg{box-shadow:0 0 0 5px rgba(243,227,160,.25),0 10px 20px rgba(0,0,0,.5)}
+  .stage-panel,.pd-img img{box-shadow:0 14px 34px rgba(0,0,0,.45)}
+}
