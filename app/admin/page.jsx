@@ -393,8 +393,14 @@ export default function AdminPage() {
     const price30 = Number(form.price_30) || 0;
     const price50 = Number(form.price_50) || 0;
     const price100 = Number(form.price_100) || 0;
-    if (form.name.trim().length < 3 || price30 <= 0 || price50 <= 0 || price100 <= 0) {
-      setProductMsg('Please enter a product name and all three prices (30 / 50 / 100 ml) above Rs. 0.');
+    /* Tester set: price_50 is the PER-TESTER price and the only price
+       that matters — 30/100 are saved equal to it so the row always
+       satisfies the table's NOT NULL price columns. */
+    const isTesterForm = editingId === 'tester-set' || slugify(form.name) === 'tester-set';
+    if (form.name.trim().length < 3 || price50 <= 0 || (!isTesterForm && (price30 <= 0 || price100 <= 0))) {
+      setProductMsg(isTesterForm
+        ? 'Please enter a product name and the per-tester price above Rs. 0.'
+        : 'Please enter a product name and all three prices (30 / 50 / 100 ml) above Rs. 0.');
       return;
     }
     const isEdit = Boolean(editingId);
@@ -407,9 +413,9 @@ export default function AdminPage() {
       fam: form.fam,
       who: form.who,
       img: form.img.trim(),
-      price_30: price30,
+      price_30: isTesterForm ? price50 : price30,
       price_50: price50,
-      price_100: price100,
+      price_100: isTesterForm ? price50 : price100,
       was: Number(form.was) || 0,
       badge: form.badge.trim(),
       tag: form.tag.trim(),
@@ -507,11 +513,19 @@ export default function AdminPage() {
   const orderWaText = (o) => `Assalam-o-Alaikum ${o.customer_name || ''}! Evora se aapke order ${o.order_no} (Total ${rs(o.total || 0)}) ki confirmation ke liye message kar rahe hain. Kya ye order confirm hai?`;
 
   // Order items are stored as { id, ml, qty } — resolve name/price here.
+  // A tester bundle also carries { testerQty, testers: [names] }: its
+  // unit price is testerQty x the per-tester price (price_50), and the
+  // line lists exactly which fragrances the customer chose. This one
+  // helper feeds the order detail AND the print slip.
   const productById = {};
   products.forEach((p) => { productById[p.id] = p; });
   const itemUnit = (it) => {
     const p = productById[it.id];
     if (!p) return null;
+    if (it.id === 'tester-set') {
+      const n = it.testerQty || (Array.isArray(it.testers) ? it.testers.length : 0);
+      return p.price_50 != null ? p.price_50 * n : null;
+    }
     if (it.ml === 30) return p.price_30;
     if (it.ml === 100) return p.price_100;
     return p.price_50;
@@ -519,7 +533,13 @@ export default function AdminPage() {
   const itemLine = (it) => {
     const p = productById[it.id];
     const unit = itemUnit(it);
-    return `${it.qty} × ${p ? p.name : (it.id || 'Perfume')} (${it.ml} ml)${unit != null ? ` — ${rs(unit * (it.qty || 0))}` : ''}`;
+    const total = unit != null ? ` — ${rs(unit * (it.qty || 0))}` : '';
+    if (it.id === 'tester-set') {
+      const names = Array.isArray(it.testers) ? it.testers : [];
+      const n = it.testerQty || names.length;
+      return `${it.qty} × ${p ? p.name : 'Build Your Tester Set'} (${n} testers)${names.length ? `: ${names.join(', ')}` : ''}${total}`;
+    }
+    return `${it.qty} × ${p ? p.name : (it.id || 'Perfume')} (${it.ml} ml)${total}`;
   };
 
   // Dashboard numbers, computed from the loaded lists.
@@ -538,7 +558,7 @@ export default function AdminPage() {
   const filteredByStatus = statusFilter === 'all' ? orders : orders.filter((o) => o.status === statusFilter);
   const confirmedOrders = orders.filter((o) => o.status === 'confirmed');
   const visibleOrders = q
-    ? filteredByStatus.filter((o) => [o.order_no, o.phone, o.customer_name, o.email].filter(Boolean).join(' ').toLowerCase().includes(q))
+    ? filteredByStatus.filter((o) => [o.order_no, o.phone, o.customer_name, o.email, ...(Array.isArray(o.items) ? o.items.flatMap((it) => (Array.isArray(it.testers) ? it.testers : [])) : [])].filter(Boolean).join(' ').toLowerCase().includes(q))
     : filteredByStatus;
   const selectedOrder = orders.find((o) => o.id === selectedOrderId) || visibleOrders[0] || null;
 
@@ -963,9 +983,9 @@ export default function AdminPage() {
                       </select>
                     </div>
                     <div className="field"><label htmlFor="pBadge">Badge</label><input id="pBadge" value={form.badge} onChange={(e) => setForm({ ...form, badge: e.target.value })} placeholder="e.g. Bestseller, New (optional)" /></div>
-                    <div className="field"><label htmlFor="pPrice30">Price 30 ml (Rs.)</label><input id="pPrice30" type="number" min="0" value={form.price_30} onChange={(e) => setForm({ ...form, price_30: e.target.value })} placeholder="2599" /></div>
-                    <div className="field"><label htmlFor="pPrice50">Price 50 ml (Rs.)</label><input id="pPrice50" type="number" min="0" value={form.price_50} onChange={(e) => setForm({ ...form, price_50: e.target.value })} placeholder="3499" /></div>
-                    <div className="field"><label htmlFor="pPrice100">Price 100 ml (Rs.)</label><input id="pPrice100" type="number" min="0" value={form.price_100} onChange={(e) => setForm({ ...form, price_100: e.target.value })} placeholder="5599" /></div>
+                    <div className="field"><label htmlFor="pPrice30">{editingId === 'tester-set' ? '30 ml price (not used for tester set)' : 'Price 30 ml (Rs.)'}</label><input id="pPrice30" type="number" min="0" disabled={editingId === 'tester-set'} value={form.price_30} onChange={(e) => setForm({ ...form, price_30: e.target.value })} placeholder="2599" /></div>
+                    <div className="field"><label htmlFor="pPrice50">{editingId === 'tester-set' ? 'Price per tester (Rs.)' : 'Price 50 ml (Rs.)'}</label><input id="pPrice50" type="number" min="0" value={form.price_50} onChange={(e) => setForm({ ...form, price_50: e.target.value })} placeholder="3499" /></div>
+                    <div className="field"><label htmlFor="pPrice100">{editingId === 'tester-set' ? '100 ml price (not used for tester set)' : 'Price 100 ml (Rs.)'}</label><input id="pPrice100" type="number" min="0" disabled={editingId === 'tester-set'} value={form.price_100} onChange={(e) => setForm({ ...form, price_100: e.target.value })} placeholder="5599" /></div>
                     <div className="field"><label htmlFor="pWas">Compare-at Price (Rs.)</label><input id="pWas" type="number" min="0" value={form.was} onChange={(e) => setForm({ ...form, was: e.target.value })} placeholder="4499 (optional)" /></div>
                     <div className="field"><label htmlFor="pLong">Longevity (0–100)</label><input id="pLong" type="number" min="0" max="100" value={form.longevity} onChange={(e) => setForm({ ...form, longevity: e.target.value })} /></div>
                     <div className="field"><label htmlFor="pSil">Sillage (0–100)</label><input id="pSil" type="number" min="0" max="100" value={form.sillage} onChange={(e) => setForm({ ...form, sillage: e.target.value })} /></div>
@@ -998,7 +1018,7 @@ export default function AdminPage() {
                     <div style={{ minWidth: 0 }}>
                       <h3 style={{ marginBottom: 4, fontSize: 19 }}>{p.name}</h3>
                       <p style={{ color: 'var(--muted)', fontSize: 14, margin: 0 }}>
-                        {p.fam} • {p.who} • {rs(p.price_50)} (50 ml)
+                        {p.fam} • {p.who} • {rs(p.price_50)} {p.id === 'tester-set' ? 'per tester' : '(50 ml)'}
                         {Number(p.was) > 0 ? ` (was ${rs(Number(p.was))})` : ''}{p.badge ? ` • ${p.badge}` : ''}
                       </p>
                     </div>
