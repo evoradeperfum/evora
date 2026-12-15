@@ -17,16 +17,16 @@ insert into public.products
 values
   ('tester-set',
    'Build Your Tester Set',
-   'Choose 5–10 Evora fragrances',
+   'Choose 5–10 fragrances · 5 ml testers',
    'Tester Set',
    'Unisex',
    '/images/story-baccarat-silk.jpg',
    500, 500, 500, 0,
    'Build Your Set',
-   'Pick 5, 6, 7, 8, 9 or 10 different Evora fragrances and build your own tester set.',
-   'Not sure which Evora scent is yours yet? Build a tester set of 5 to 10 different fragrances, wear each one properly, then come back for the full bottle you love most. The price shown is per tester — choose how many testers you want and select your fragrances below.',
+   'Pick 5, 6, 7, 8, 9 or 10 different Evora fragrances — each tester is 5 ml — and build your own tester set.',
+   'Not sure which Evora scent is yours yet? Build a tester set of 5 to 10 different fragrances, wear each one properly, then come back for the full bottle you love most. Each tester is a 5 ml vial. The price shown is per tester — choose how many testers you want and select your fragrances below.',
    'Your choice',
-   '5–10 different testers',
+   '5–10 different 5 ml testers',
    'Your personal discovery set',
    80, 75)
 on conflict (id) do nothing;
